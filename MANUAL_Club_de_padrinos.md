@@ -16,7 +16,10 @@
 
 ## En Mi FINANCO
 - Los puntos del asociado, su nivel y cuánto le falta para el siguiente.
-- **Compartir por WhatsApp** arma un mensaje sutil con su enlace: «te comparto cómo es el plan… si te inscribís con este enlace, la inscripción es sin cargo». También puede copiar el enlace.
+- **Dos formas de invitar:**
+  1. **Mandale tu invitación:** Compartir por WhatsApp manda un mensaje sutil con un enlace a la página de invitación. Ahí el invitado ve «Ana te invitó a sumarte a FINANCO», tres datos del plan (anticipo desde USD 6.000, cuotas de USD 300, entregas desde la cuota 24 e inscripción sin cargo por venir invitado) y **un solo botón: Escribir a un asesor**, que abre WhatsApp con el mensaje listo («vengo de parte de Ana, asociada N° 1024…»). Si prefiere, deja su nombre, teléfono y horario para que lo llamen.
+  2. **Pasanos su dato:** para quien no se lleva bien con el celular. El padrino carga nombre, teléfono y relación del invitado y marca que le avisó y está de acuerdo en que lo llamen. Sin esa marca no se puede enviar.
+- Las dos formas aparecen en el Club de Padrinos del Hub como invitado en curso, con su teléfono y si fue «dato del padrino» o «pidió que lo llamen».
 - **Tus invitados**, con el estado de cada uno, y la tabla de niveles con el suyo marcado.
 
 ## Niveles de prueba (los define la comisión directiva)
@@ -26,13 +29,18 @@
 | Padrino de oro | 3 | Visita exclusiva a la obra y encuentro de vecinos |
 | Padrino fundador | 5 | Su nombre en una placa o un banco del paseo con pérgolas |
 
+## Pendiente para salir de prueba
+- El botón Escribir a un asesor se habilita cuando gerencia cargue el WhatsApp de la cooperativa en los parámetros del plan (campo «whatsapp»). Mientras no esté, el botón aparece apagado y la página ofrece que lo llamen.
+- Hoy los datos que se cargan quedan en el teléfono donde se cargan; al conectar el club a la hoja, llegan al CRM como lead con origen Padrino, asignados al vendedor del padrino.
+
 ## Reglas
 - El punto se suma solo cuando el invitado paga el anticipo y gerencia lo confirma.
 - El club no da ventajas en la licitación ni bonifica cuotas.
 - Los datos de prueba se guardan solo en cada teléfono: no van a la hoja de la cooperativa. Cuando la comisión directiva apruebe el club, se conecta a la hoja.
 
 ## Para responder por voz
-- «¿Cómo invito a alguien?» → En Mi FINANCO, Mis padrinazgos, tocá Compartir por WhatsApp.
+- «¿Cómo invito a alguien?» → En Mi FINANCO, Mis padrinazgos: mandale tu invitación por WhatsApp o pasanos su dato y lo llamamos.
+- «Mi tío no sabe usar el celular» → Usá «Pasanos su dato»: cargás su nombre y teléfono y un asesor lo llama de tu parte.
 - «¿Cuándo sumo el punto?» → Cuando tu invitado paga su anticipo y la cooperativa lo confirma.
 - «¿Dónde confirmo un padrinazgo?» → En el Hub, Club de Padrinos, sección Para confirmar (solo gerencia).
 - «¿Los datos son reales?» → Todavía no: son de prueba hasta que la comisión directiva apruebe el club.
