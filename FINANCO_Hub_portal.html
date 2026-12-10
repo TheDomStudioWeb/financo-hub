@@ -98,7 +98,8 @@ var HUB=[
  {t:"Simulador de cuotas",d:"Calculá anticipo y cuota en dólares.",i:"calc",url:"FINANCO_Simulador_cuotas.html"},
  {t:"Material de venta",d:"Carpeta de ventas y renders rotulados.",i:"folder",url:"FINANCO_Material_de_venta.html"}]},
 {g:"Tus números",roles:TODOS,items:[
- {t:"Escalas y comisiones",d:"Tus ventas y comisiones del mes.",i:"award",url:"FINANCO_Escalas_y_comisiones.html"}]},
+ {t:"Escalas y comisiones",d:"Tus ventas y comisiones del mes.",i:"award",url:"FINANCO_Escalas_y_comisiones.html"},
+ {t:"Club de Padrinos",d:"Invitados de asociados y ranking.",i:"users",url:"FINANCO_Club_de_padrinos.html"}]},
 {g:"Información del plan",roles:TODOS,items:[
  {t:"Modelos de vivienda",d:"Dúplex 80 m² y Dúplex Carmener.",i:"home",url:"FINANCO_Modelos_de_vivienda.html"},
  {t:"Preguntas frecuentes",d:"Respuestas claras sobre el plan.",i:"help",url:"FINANCO_Preguntas_frecuentes.html"},
@@ -113,7 +114,7 @@ function seguro(u){return u&&/^FINANCO_[A-Za-z_]+\.html(\?[^#]*)?$/.test(u)?u:''
 function aviso(t){$('aviso').innerHTML=t?'<p class="aviso" role="status">'+esc(t)+'</p>':''}
 
 function cielo(){var h=[38,22,30,44,18,34,26,40,20,36,28,46,24,32,16,42,30,22,38,26],k='';h.forEach(function(x,i){k+='<i style="height:'+x+'px;animation-delay:'+(i*45)+'ms"></i>'});$('sky').innerHTML=k}
-var CORTO={'Simulador de cuotas':'Simulador','Material de venta':'Material','Escalas y comisiones':'Comisiones','Modelos de vivienda':'Modelos','Preguntas frecuentes':'Preguntas','Consultas de DOMino':'Consultas','CRM comercial':'CRM'};
+var CORTO={'Simulador de cuotas':'Simulador','Material de venta':'Material','Escalas y comisiones':'Comisiones','Modelos de vivienda':'Modelos','Preguntas frecuentes':'Preguntas','Consultas de DOMino':'Consultas','CRM comercial':'CRM','Club de Padrinos':'Padrinos'};
 function menu(){
  var u=Sync.usuario(),rol=u?u.rol:'gerencia';   // clave del equipo de antes = acceso completo
  $('tit').textContent=u?'Hola, '+u.nombre.split(' ')[0]:'Hub FINANCO';

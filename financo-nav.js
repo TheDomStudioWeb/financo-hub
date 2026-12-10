@@ -6,6 +6,7 @@
   if (window.FinancoNav) return;
   var IC = {shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5a3 3 0 010 6M21 20c0-2.6-1.6-4.8-4-5.6"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',folder:'<path d="M3 6h6l2 2h10v11H3z"/>',award:'<circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21 12 18l4.5 3-1.5-7.5"/>',wallet:'<path d="M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M3 7l12-3v3M17 14h2"/>',gavel:'<path d="M14 4l6 6-3 3-6-6zM10 8L4 14l3 3 6-6M3 21h10"/>',hammer:'<path d="M14 4l6 6-2 2-6-6zM12 8L4 16l4 4 8-8"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 4M12 17h0"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>'};
   IC.home2 = '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>';
+  IC.club = '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3 2.2-5 5-5 1.6 0 3 .6 4 1.7 1-1.1 2.4-1.7 4-1.7 2.8 0 5 2 5 5"/>';
   IC.search = '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
   IC.more = '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>';
   IC.out = '<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/>';
@@ -23,10 +24,10 @@
   function items(a) {
     if (a === 'mi') return {
       bar: [['Inicio', MI, 'home2'], ['Mi cuenta', 'FINANCO_Mi_estado_de_cuenta.html', 'wallet'], ['Obra', 'FINANCO_Avance_de_obra.html', 'hammer'], ['Licitaciones', 'FINANCO_Licitaciones.html', 'gavel']],
-      mas: [['Mis documentos', 'FINANCO_Mis_documentos.html', 'doc'], ['Modelos de vivienda', 'FINANCO_Modelos_de_vivienda.html', 'home'], ['Preguntas frecuentes', 'FINANCO_Preguntas_frecuentes.html', 'help'], ['Contacto', 'FINANCO_Contacto.html', 'phone']]
+      mas: [['Mis padrinazgos', 'FINANCO_Mis_padrinazgos.html', 'club'], ['Mis documentos', 'FINANCO_Mis_documentos.html', 'doc'], ['Modelos de vivienda', 'FINANCO_Modelos_de_vivienda.html', 'home'], ['Preguntas frecuentes', 'FINANCO_Preguntas_frecuentes.html', 'help'], ['Contacto', 'FINANCO_Contacto.html', 'phone']]
     };
     var u = window.Sync && Sync.usuario(), ger = !u || u.rol === 'gerencia';
-    var mas = [['Simulador de cuotas', 'FINANCO_Simulador_cuotas.html', 'calc'], ['Material de venta', 'FINANCO_Material_de_venta.html', 'folder'], ['Escalas y comisiones', 'FINANCO_Escalas_y_comisiones.html', 'award']];
+    var mas = [['Simulador de cuotas', 'FINANCO_Simulador_cuotas.html', 'calc'], ['Material de venta', 'FINANCO_Material_de_venta.html', 'folder'], ['Escalas y comisiones', 'FINANCO_Escalas_y_comisiones.html', 'award'], ['Club de Padrinos', 'FINANCO_Club_de_padrinos.html', 'club']];
     if (ger) mas.unshift(['Gerencia', 'FINANCO_Gerencia.html', 'shield']);
     mas = mas.concat([['Modelos de vivienda', 'FINANCO_Modelos_de_vivienda.html', 'home'], ['Preguntas frecuentes', 'FINANCO_Preguntas_frecuentes.html', 'help'], ['Contacto', 'FINANCO_Contacto.html', 'phone']]);
     return { bar: [['Inicio', HUB, 'home2'], ['CRM', 'FINANCO_CRM_comercial.html', 'users'], ['Consultas', 'FINANCO_Consultas_DOMINO.html', 'chat'], ['Buscar', '#buscar', 'search']], mas: mas };

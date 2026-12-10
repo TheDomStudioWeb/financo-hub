@@ -148,7 +148,8 @@ function inicio(){
    {c:'',t:'Licitación',x:lic?'Próxima licitación: '+lic+'.':'La próxima fecha se publica acá.',l:['Cómo ofertar','FINANCO_Licitaciones.html']},
    {c:d.novedad?'ya':'',t:'Obra',x:d.novedad?d.novedad.titulo+' ('+fechaL(d.novedad.fecha)+'). '+d.novedad.texto:'Las novedades de obra se publican acá.',l:['Ver el avance de obra','FINANCO_Avance_de_obra.html']},
    {c:'',t:'Entrega de tu casa',x:entrega?'Ya estás en el rango de entregas: depende de la licitación y del avance de obra.':'Las entregas se estiman entre la cuota '+d.entrega_desde+' y la '+d.entrega_hasta+'.'}];
-  P.innerHTML='<h2>Tu camino a casa</h2>'+pasos.map(function(s,i){return '<div class="paso '+s.c+'"><span class="n" aria-hidden="true">'+(s.c==='ok'?'✓':i+1)+'</span><div><h3>'+esc(s.t)+'</h3><p>'+esc(s.x)+'</p>'+(s.bar||'')+(s.l?'<a href="'+s.l[1]+'">'+esc(s.l[0])+'</a>':'')+'</div></div>'}).join('');
+  var club='<div class="paso" style="padding-bottom:0;margin-top:6px"><span class="n" aria-hidden="true" style="border-color:var(--sage);color:var(--olive)">+</span><div><h3>Sumá a los tuyos al barrio</h3><p>Invitá a familiares y amigos con tu enlace de padrino.</p><a href="FINANCO_Mis_padrinazgos.html">Ver tus padrinazgos</a></div></div>';
+  P.innerHTML='<h2>Tu camino a casa</h2>'+pasos.map(function(s,i){return '<div class="paso '+s.c+'"><span class="n" aria-hidden="true">'+(s.c==='ok'?'✓':i+1)+'</span><div><h3>'+esc(s.t)+'</h3><p>'+esc(s.x)+'</p>'+(s.bar||'')+(s.l?'<a href="'+s.l[1]+'">'+esc(s.l[0])+'</a>':'')+'</div></div>'}).join('')+club;
  }).catch(function(){P.innerHTML='<p class="carg">No pudimos cargar tu información. Revisá la conexión.</p>'});
 }
 function login(err,cod){
