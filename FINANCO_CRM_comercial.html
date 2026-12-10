@@ -266,6 +266,7 @@ function ajustes(){
  $('x3').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){if(Sync.enabled()){alert('Con la conexión activa, los datos se administran en la hoja de cálculo.');return}try{var x=JSON.parse(r.result);if(!x.leads)throw 0;if(confirm('Se reemplazan los datos actuales por el respaldo. ¿Continuar?')){S=x;S.demo=false;save();closeD();render()}}catch(e){alert('El archivo no es un respaldo válido.')}};r.readAsText(f)};
  $('x4').onclick=function(){if(Sync.enabled()){alert('Con la conexión activa, los datos se administran en la hoja de cálculo.');return}if(confirm('Se borran todos los leads y tareas. ¿Continuar?')){S={leads:[],tareas:[],demo:false};save();closeD();render()}}}
 $('fab').onclick=function(){leadForm(null)};$('bAj').onclick=ajustes;
-if(Sync.enabled()){S={leads:[],tareas:[],demo:false};render();pull().then(render).catch(function(){load();render()});setInterval(refresh,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()})}
+function abrirDeep(){var id=new URLSearchParams(location.search).get('lead');if(id&&leadById(id))openLead(id)}
+if(Sync.enabled()){S={leads:[],tareas:[],demo:false};render();pull().then(function(){render();abrirDeep()}).catch(function(){load();render()});setInterval(refresh,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()})}
 else{if(!load())seed();render()}
 </script><!--dsw--><div class="dsw">Desarrollado por <a href="https://thedomstudioweb.github.io/" target="_blank" rel="noopener">The DOM Studio Web</a> · <span>WhatsApp <a href="https://wa.me/5492613431216" target="_blank" rel="noopener">261-3431216</a></span> · <span>thedomstudioweb@gmail.com</span></div></body></html>

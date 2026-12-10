@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14391F"><title>Mi estado de cuenta · FINANCO</title>
+<!doctype html><html lang="es" data-acceso="asociado"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14391F"><title>Mi estado de cuenta · FINANCO</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>:root{--forest:#14391F;--deep:#0F2B17;--olive:#4F6330;--fill:#6F8444;--sage:#A9B98D;--soft:#E4EBD6;--cream:#F8F4EE;--sand:#E8D8C0;--ink:#1F2A1C;--muted:#56604E;--line:#DDD6C3;--red:#8A2A2A;--redbg:#F2D5D5}
 *{box-sizing:border-box}
@@ -120,31 +120,31 @@ function render(){
  +'<div><h2 class="sec">Valor de tu cuota</h2><div class="panel"><b class="num" style="font-size:26px;color:var(--forest)">Desde '+usd(P.cuota)+'</b><p class="s" style="margin-top:4px">Se actualiza por el índice de la construcción (base 15/10/2026). El valor actualizado figura en tu recibo.</p></div>'
  +'<h2 class="sec">Últimos pagos</h2><div class="list">'+(pays||'<div class="empty">Todavía no hay pagos registrados.</div>')+inf+'</div><div class="row2" style="margin-top:12px"><button class="btn" id="bi">Informar un pago</button>'+(CON?'<button class="btn o" id="bo">Salir</button>':'')+'</div></div></div>'
  +'<p class="note" style="margin-top:20px">'+(M.demo?'Datos de ejemplo. ':'')+'El estado oficial de tu cuenta lo confirma la cooperativa. Valores en dólares a valores de hoy, sin actualización por índice.</p>';
- $('bi').onclick=informar;if($('bo'))$('bo').onclick=function(){try{localStorage.removeItem('financo_aso')}catch(e){}SES=null;DATA=null;loginView()}}
+ $('bi').onclick=informar;if($('bo'))$('bo').onclick=function(){if(SES&&SES.tok){Sync.salirAsociado().then(function(){location.href='Mi_FINANCO.html'});return}try{sessionStorage.removeItem('financo_aso')}catch(e){}SES=null;DATA=null;loginView()}}
 function loginView(err,cod){
  $('v').innerHTML='<div class="panel" style="max-width:420px;margin:24px auto"><h2 style="font-size:22px;color:var(--forest);margin-bottom:6px">Ingresá a tu cuenta</h2><p class="s" style="margin-bottom:14px">Usá tu número de asociado y el PIN que te dio la cooperativa.</p><div id="dl-host"></div><p class="note" id="le" style="color:var(--red);margin:6px 0 0;text-align:center">'+(err||'')+'</p></div>';
  var DL=DomLogin.mount($('dl-host'),{campos:[{nombre:'codigo',etiqueta:'Número de asociado',autocomplete:'username',valor:cod||''},{tipo:'slot'}],boton:'Ingresar a mi cuenta',abierto:!!(cod||err),slot:function(el){el.id='lpin'}});
  FinancoPin.mount($('lpin'),{
   before:function(){$('le').textContent='';return (DL.valores().codigo||'').trim()?'':'Completá tu número de asociado.'},
   verify:function(pin){var c=(DL.valores().codigo||'').trim();
-   return Sync.call('cuenta',{codigo:c,pin:pin},true).then(function(j){SES={codigo:c,pin:pin};try{localStorage.setItem('financo_aso',JSON.stringify(SES))}catch(e){}return j})
+   return Sync.call('cuenta',{codigo:c,pin:pin},true).then(function(j){SES={codigo:c,pin:pin};try{sessionStorage.setItem('financo_aso',JSON.stringify(SES))}catch(e){}return j})
    .catch(function(e){throw new Error(e.message==='bloqueado'?'Demasiados intentos. Probá de nuevo en 15 minutos.':e.message==='credenciales'?'Número de asociado o PIN incorrectos.':'No pudimos conectar. Probá de nuevo en un momento.')})},
   done:function(j){DATA=j;render()}})}
 function fetchCuenta(){$('v').innerHTML='<div class="empty">Cargando tu cuenta…</div>';
- Sync.call('cuenta',{codigo:SES.codigo,pin:SES.pin},true).then(function(j){DATA=j;render()}).catch(function(e){
-  if(e.message==='bloqueado'){try{localStorage.removeItem('financo_aso')}catch(x){}loginView('Demasiados intentos. Probá de nuevo en 15 minutos.',SES&&SES.codigo);SES=null;return}
-  if(e.message==='credenciales'){var cc=SES&&SES.codigo;try{localStorage.removeItem('financo_aso')}catch(x){}SES=null;loginView('Número de asociado o PIN incorrectos.',cc)}
+ (SES.tok?Sync.callAso('cuenta',{}):Sync.call('cuenta',{codigo:SES.codigo,pin:SES.pin},true)).then(function(j){DATA=j;render()}).catch(function(e){
+  if(e.message==='bloqueado'){try{sessionStorage.removeItem('financo_aso')}catch(x){}loginView('Demasiados intentos. Probá de nuevo en 15 minutos.',SES&&SES.codigo);SES=null;return}
+  if(e.message==='credenciales'){var cc=SES&&SES.codigo;try{sessionStorage.removeItem('financo_aso')}catch(x){}SES=null;loginView('Número de asociado o PIN incorrectos.',cc)}
   else $('v').innerHTML='<div class="empty">No pudimos conectar. Probá de nuevo en un momento.</div><div style="text-align:center"><button class="btn o" id="rt">Reintentar</button></div>';if($('rt'))$('rt').onclick=fetchCuenta})}
 function informar(){
  shell('Informar un pago','<div class="f"><label for="a1">Fecha del pago</label><input id="a1" type="date"></div><div class="f"><label for="a2">Monto (USD)</label><input id="a2" type="number" inputmode="decimal" value="'+P.cuota+'"></div><div class="f"><label for="a3">Nota (opcional)</label><input id="a3" placeholder="Ej: transferencia"></div><p class="note" id="er" style="color:var(--red)"></p><button class="btn" id="sv">Informar</button><p class="note">El pago queda "en revisión" hasta que la cooperativa lo confirme.</p>');
  $('a1').value=new Date().toISOString().slice(0,10);
  $('sv').onclick=function(){var m=parseFloat($('a2').value);if(!m||m<=0){$('er').textContent='Ingresá un monto válido.';return}
   var pago={fecha:$('a1').value,monto:m,nota:$('a3').value.trim()};
-  if(CON){$('sv').disabled=true;Sync.call('informarPago',{codigo:SES.codigo,pin:SES.pin,pago:pago},true).then(function(j){DATA=j;closeD();render();toast('Pago informado')}).catch(function(){$('sv').disabled=false;$('er').textContent='No se pudo enviar. Probá de nuevo.'})}
+  if(CON){$('sv').disabled=true;(SES.tok?Sync.callAso('informarPago',{pago:pago}):Sync.call('informarPago',{codigo:SES.codigo,pin:SES.pin,pago:pago},true)).then(function(j){DATA=j;closeD();render();toast('Pago informado')}).catch(function(){$('sv').disabled=false;$('er').textContent='No se pudo enviar. Probá de nuevo.'})}
   else{S.informados.push(pago);save();closeD();render()}}}
 /* arranque */
 if(CON){Sync.config().then(function(c){P.anticipo=Sync.num(c.anticipo,P.anticipo);P.cuota=Sync.num(c.cuota,P.cuota);P.cuotas=Sync.num(c.cuotas,P.cuotas);P.entregaDesde=Sync.num(c.entregaDesde,24);P.entregaHasta=Sync.num(c.entregaHasta,36);
- try{SES=JSON.parse(localStorage.getItem('financo_aso')||'null')}catch(e){}
+ try{SES=Sync.asociado()?{tok:1}:JSON.parse(sessionStorage.getItem('financo_aso')||'null')}catch(e){}
  if(SES)fetchCuenta();else loginView()})}
 else render();
 
