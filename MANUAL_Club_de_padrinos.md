@@ -15,7 +15,7 @@
 - **Restablecer datos de prueba** (solo gerencia) vuelve los datos de muestra al inicio.
 
 ## En Mi FINANCO
-- Los puntos del asociado, su nivel y cuánto le falta para el siguiente.
+- **La tarjeta de padrino:** fondo crema con el borde verde bosque arriba, el nombre y el número de asociado, el nivel en una etiqueta, la hoja del logo de fondo y la silueta del barrio abajo. Los puntos se cuentan como **hojas**: una fila de cinco hojas que se van llenando (Padrino en la 1, De oro en la 3, Fundador en la 5) y una línea con cuánto falta para el siguiente nivel.
 - **Dos formas de invitar:**
   1. **Mandale tu invitación:** Compartir por WhatsApp manda un mensaje sutil con un enlace a la página de invitación. Ahí el invitado ve «Ana te invitó a sumarte a FINANCO», tres datos del plan (anticipo desde USD 6.000, cuotas de USD 300, entregas desde la cuota 24 e inscripción sin cargo por venir invitado) y **un solo botón: Escribir a un asesor**, que abre WhatsApp con el mensaje listo («vengo de parte de Ana, asociada N° 1024…»). Si prefiere, deja su nombre, teléfono y horario para que lo llamen.
   2. **Pasanos su dato:** para quien no se lleva bien con el celular. El padrino carga nombre, teléfono y relación del invitado y marca que le avisó y está de acuerdo en que lo llamen. Sin esa marca no se puede enviar.
@@ -41,11 +41,11 @@
 ## Para responder por voz
 - «¿Cómo invito a alguien?» → En Mi FINANCO, Mis padrinazgos: mandale tu invitación por WhatsApp o pasanos su dato y lo llamamos.
 - «Mi tío no sabe usar el celular» → Usá «Pasanos su dato»: cargás su nombre y teléfono y un asesor lo llama de tu parte.
-- «¿Cuándo sumo el punto?» → Cuando tu invitado paga su anticipo y la cooperativa lo confirma.
+- «¿Cuándo sumo una hoja?» → Cuando tu invitado paga su anticipo y la cooperativa lo confirma. Cada hoja es un punto.
 - «¿Dónde confirmo un padrinazgo?» → En el Hub, Club de Padrinos, sección Para confirmar (solo gerencia).
 - «¿Los datos son reales?» → Todavía no: son de prueba hasta que la comisión directiva apruebe el club.
 
-**Dirección de arte usada:** la cabecera verde de Mi FINANCO con los puntos grandes y la barra al siguiente nivel; el gesto es la hoja del logo que se abre al confirmar un padrinazgo.
+**Dirección de arte usada:** la cabecera verde de Mi FINANCO con los puntos grandes y la barra al siguiente nivel; el gesto es la hoja del logo que se abre al confirmar un padrinazgo. La tarjeta de padrino es crema con la hoja de fondo y la silueta del barrio; las hojas ganadas brotan una por una al abrirla.
 
 ---
 Desarrollado por The DOM Studio Web · WhatsApp 261-3431216 · thedomstudioweb@gmail.com
