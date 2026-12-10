@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14391F"><title>Escalas y comisiones · FINANCO</title>
+<!doctype html><html lang="es" data-acceso="equipo"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14391F"><title>Escalas y comisiones · FINANCO</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>:root{--forest:#14391F;--deep:#0F2B17;--olive:#4F6330;--fill:#6F8444;--sage:#A9B98D;--soft:#E4EBD6;--cream:#F8F4EE;--sand:#E8D8C0;--ink:#1F2A1C;--muted:#56604E;--line:#DDD6C3;--red:#8A2A2A;--redbg:#F2D5D5}
 *{box-sizing:border-box}
@@ -118,10 +118,10 @@ function loginView(err,cod){
    return Sync.call('comisiones',{codigo:c,pin:pin},true).then(function(j){SES={codigo:c,pin:pin};try{sessionStorage.setItem('financo_com',JSON.stringify(SES))}catch(e){}return j})
    .catch(function(e){throw new Error(e.message==='bloqueado'?'Demasiados intentos. Probá de nuevo en 15 minutos.':e.message==='credenciales'?'Código o PIN incorrectos.':'No pudimos conectar. Probá de nuevo en un momento.')})},
   done:function(j){D=j;mes=D.hoy.slice(0,7);tab=tabs()[0][0];render()}})}
-function out(){try{sessionStorage.removeItem('financo_com')}catch(e){}SES=null;D=null;tab='';loginView()}
+function out(){try{sessionStorage.removeItem('financo_com')}catch(e){}if(SES&&SES.hub){Sync.salir().then(function(){location.href='FINANCO_Hub_portal.html'});return}SES=null;D=null;tab='';loginView()}
 function load(first){
  if(first)$('v').innerHTML='<div class="empty">Cargando…</div>';
- return Sync.call('comisiones',{codigo:SES.codigo,pin:SES.pin},true).then(function(j){D=j;if(!mes||first){mes=D.hoy.slice(0,7)}if(!tab)tab=tabs()[0][0];render()}).catch(function(e){
+ return (SES.hub?Sync.call('comisiones',{}):Sync.call('comisiones',{codigo:SES.codigo,pin:SES.pin},true)).then(function(j){D=j;if(!mes||first){mes=D.hoy.slice(0,7)}if(!tab)tab=tabs()[0][0];render()}).catch(function(e){
   if(e.message==='bloqueado'){var c=SES&&SES.codigo;out();loginView('Demasiados intentos. Probá de nuevo en 15 minutos.',c);return}
   if(e.message==='credenciales'){var c2=SES&&SES.codigo;out();loginView('Código o PIN incorrectos.',c2);return}
   if(D)return;
@@ -193,7 +193,7 @@ $('v').addEventListener('click',function(e){var el=e.target.closest('[data-a]');
  else if(a==='out')out()});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&D&&SES)load(false)});
 /* arranque */
-if(CON){try{SES=JSON.parse(sessionStorage.getItem('financo_com')||'null')}catch(e){}
+if(CON){try{SES=Sync.sesion()?{hub:1}:JSON.parse(sessionStorage.getItem('financo_com')||'null')}catch(e){}
  if(SES)load(true);else loginView()}
 else loginView();
 

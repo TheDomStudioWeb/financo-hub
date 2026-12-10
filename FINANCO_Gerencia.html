@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14391F"><title>Gerencia · FINANCO</title>
+<!doctype html><html lang="es" data-acceso="gerencia"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14391F"><title>Gerencia · FINANCO</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>:root{--forest:#14391F;--deep:#0F2B17;--olive:#4F6330;--fill:#6F8444;--sage:#A9B98D;--soft:#E4EBD6;--cream:#F8F4EE;--sand:#E8D8C0;--ink:#1F2A1C;--muted:#56604E;--line:#DDD6C3;--red:#8A2A2A;--redbg:#F2D5D5}
 *{box-sizing:border-box}
@@ -143,9 +143,9 @@ function payRow(p){var st=p.estado==='confirmado'?['p-ok','Confirmado']:(p.estad
 function rev(){return S.pagos.filter(function(p){return p.estado==='en revisión'}).sort(function(a,b){return String(a.fecha)<String(b.fecha)?-1:1})}
 function vRes(){
  var r=rev(),cn=S.consultas.filter(function(c){return c.e==='nuevo'}).length,ln=S.leads.filter(function(l){return l.estado==='nuevo'}).length;
- return'<div class="kpis"><div class="kpi"><b>'+r.length+'</b><span>Pagos por confirmar</span></div><div class="kpi"><b>'+S.asociados.length+'</b><span>Asociados con acceso</span></div><div class="kpi"><b>'+cn+'</b><span>Consultas nuevas de DOMINO</span></div><div class="kpi"><b>'+ln+'</b><span>Leads nuevos en el CRM</span></div></div>'
+ return'<div class="kpis"><div class="kpi"><b>'+r.length+'</b><span>Pagos por confirmar</span></div><div class="kpi"><b>'+S.asociados.length+'</b><span>Asociados con acceso</span></div><div class="kpi"><b>'+cn+'</b><span>Consultas nuevas de DOMino</span></div><div class="kpi"><b>'+ln+'</b><span>Leads nuevos en el CRM</span></div></div>'
  +'<div class="sum two"><div><h2 class="sec">Pagos por confirmar</h2><div class="list">'+(r.length?r.slice(0,4).map(payRow).join('')+(r.length>4?'<button class="btn o" data-a="tab" data-id="pagos">Ver los '+r.length+'</button>':''):'<div class="empty panel">No hay pagos por confirmar.</div>')+'</div></div>'
- +'<div><h2 class="sec">Ir a</h2><div class="links"><a href="FINANCO_CRM_comercial.html">CRM comercial</a><a href="FINANCO_Consultas_DOMINO.html">Consultas de DOMINO</a><a href="FINANCO_Mi_estado_de_cuenta.html">Mi estado de cuenta</a><a href="FINANCO_Avance_de_obra.html">Avance de obra</a><a href="FINANCO_Licitaciones.html">Licitaciones</a><a href="FINANCO_Simulador_cuotas.html">Simulador</a></div>'
+ +'<div><h2 class="sec">Ir a</h2><div class="links"><a href="FINANCO_CRM_comercial.html">CRM comercial</a><a href="FINANCO_Consultas_DOMINO.html">Consultas de DOMino</a><a href="FINANCO_Mi_estado_de_cuenta.html">Mi estado de cuenta</a><a href="FINANCO_Avance_de_obra.html">Avance de obra</a><a href="FINANCO_Licitaciones.html">Licitaciones</a><a href="FINANCO_Simulador_cuotas.html">Simulador</a></div>'
  +'<p class="note" style="margin-top:12px">'+(CON?'Conectado a la hoja de cálculo. Lo que cargues acá se ve en las otras herramientas.':'Modo demostración: los cambios quedan solo en este dispositivo. Para ver todo conectado, seguí la guía de conexión.')+'</p></div></div>'}
 function vPagos(){
  var f={rev:rev(),conf:S.pagos.filter(function(p){return p.estado==='confirmado'}),all:S.pagos.slice()}[pf].sort(function(a,b){return String(b.fecha)<String(a.fecha)?-1:1});
