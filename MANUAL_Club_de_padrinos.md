@@ -29,9 +29,14 @@
 | Padrino de oro | 3 | Visita exclusiva a la obra y encuentro de vecinos |
 | Padrino fundador | 5 | Su nombre en una placa o un banco del paseo con pérgolas |
 
+## Qué ya llega al CRM (Code.gs v5, 10/12/2026)
+- **Pasanos su dato** y **Quiero que me llamen** (página de invitación) crean un **lead nuevo en el CRM** con origen **Padrino**, asignado al vendedor del asociado que invitó.
+- En las notas del lead queda quién lo invitó («Invitado por Ana Paz (asociado N° 1024)») y si fue dato del padrino (con la relación) o pidió que lo llamen (con el horario).
+- Si el mismo teléfono ya está como lead nuevo, o se envía dos veces en 30 minutos, no se duplica.
+
 ## Pendiente para salir de prueba
 - El botón Escribir a un asesor se habilita cuando gerencia cargue el WhatsApp de la cooperativa en los parámetros del plan (campo «whatsapp»). Mientras no esté, el botón aparece apagado y la página ofrece que lo llamen.
-- Hoy los datos que se cargan quedan en el teléfono donde se cargan; al conectar el club a la hoja, llegan al CRM como lead con origen Padrino, asignados al vendedor del padrino.
+- Los puntos, niveles y confirmaciones siguen siendo de prueba (se guardan en cada teléfono).
 
 ## Reglas
 - El punto se suma solo cuando el invitado paga el anticipo y gerencia lo confirma.

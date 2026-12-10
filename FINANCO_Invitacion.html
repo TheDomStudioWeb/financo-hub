@@ -141,9 +141,12 @@ function pintar(c){
 (window.Sync&&Sync.enabled()?Sync.config():Promise.resolve({})).then(pintar).catch(function(){pintar({})});
 $('f').onsubmit=function(e){e.preventDefault();var n=$('fn').value.trim(),t=$('ft').value.replace(/\D/g,'');
  if(!n||t.length<8){$('fe').textContent=!n?'Escribí tu nombre.':'Revisá el teléfono: con código de área, sin el 0 ni el 15.';return}
- $('fe').textContent='';
- /* Datos de prueba: se guarda en este teléfono y aparece en el Club de Padrinos del Hub de este mismo equipo */
- try{var D=JSON.parse(localStorage.getItem('financo_padrinos_prueba')||'null');if(D&&D.invitados){D.invitados.push({id:'w'+Date.now(),nombre:n,telefono:t,padrino:COD||'1024',vendedor:'Sin asignar',estado:'consulta',fecha:new Date().toISOString().slice(0,10),origen:'enlace'});localStorage.setItem('financo_padrinos_prueba',JSON.stringify(D))}}catch(x){}
- $('f').outerHTML='<div class="ok" role="status"><b>¡Listo, '+n.split(' ')[0].replace(/[<>]/g,'')+'!</b><br>Un asesor de FINANCO te va a llamar '+($('fh').value==='Cualquier horario'?'pronto':'a la '+$('fh').value.toLowerCase())+'.</div>';
+ $('fe').textContent='';var hr=$('fh').value,btn=$('f').querySelector('button[type=submit]');
+ function listo(){
+  try{var D=JSON.parse(localStorage.getItem('financo_padrinos_prueba')||'null');if(D&&D.invitados){D.invitados.push({id:'w'+Date.now(),nombre:n,telefono:t,padrino:COD||'1024',vendedor:'Sin asignar',estado:'consulta',fecha:new Date().toISOString().slice(0,10),origen:'enlace'});localStorage.setItem('financo_padrinos_prueba',JSON.stringify(D))}}catch(x){}
+  $('f').outerHTML='<div class="ok" role="status"><b>¡Listo, '+n.split(' ')[0].replace(/[<>]/g,'')+'!</b><br>Un asesor de FINANCO te va a llamar '+(hr==='Cualquier horario'?'pronto':'a la '+hr.toLowerCase())+'.</div>'}
+ if(!(window.Sync&&Sync.enabled())){listo();return}
+ btn.disabled=true;btn.textContent='Enviando…';
+ Sync.call('invitado',{p:COD,nombre:n,telefono:t,horario:hr},true).then(listo).catch(function(e){btn.disabled=false;btn.textContent='Quiero que me llamen';$('fe').textContent=e.message==='ocupado'?'Hay muchos pedidos ahora. Probá en un minuto.':'No se pudo enviar. Revisá la conexión y probá de nuevo.'});
 };
 </script><!--dsw--><div class="dsw">Desarrollado por <a href="https://thedomstudioweb.github.io/" target="_blank" rel="noopener">The DOM Studio Web</a> · <span>WhatsApp <a href="https://wa.me/5492613431216" target="_blank" rel="noopener">261-3431216</a></span> · <span>thedomstudioweb@gmail.com</span></div></body></html>

@@ -162,7 +162,11 @@ function pintar(){
  $('v').innerHTML=h;
  $('fd').onsubmit=function(e){e.preventDefault();var n=$('dn').value.trim(),t=$('dt').value.replace(/\D/g,'');
   if(!n){$('de').textContent='Escribí su nombre.';return}if(t.length<8){$('de').textContent='Revisá el teléfono: con código de área, sin el 0 ni el 15.';return}if(!$('dc').checked){$('de').textContent='Antes, avisale que lo vamos a llamar.';return}
-  D.invitados.push({id:'d'+Date.now(),nombre:n,telefono:t,relacion:$('dr').value,padrino:COD,vendedor:'Sin asignar',estado:'consulta',fecha:new Date().toISOString().slice(0,10),origen:'dato'});guardar(D);pintar();toast('Listo: un asesor lo va a llamar de tu parte')};
+  var rel=$('dr').value,btn=$('fd').querySelector('button');
+  function listo(){D.invitados.push({id:'d'+Date.now(),nombre:n,telefono:t,relacion:rel,padrino:COD,vendedor:'Sin asignar',estado:'consulta',fecha:new Date().toISOString().slice(0,10),origen:'dato'});guardar(D);pintar();toast('Listo: un asesor lo va a llamar de tu parte')}
+  if(!(window.Sync&&Sync.enabled()&&Sync.asociado())){listo();return}
+  btn.disabled=true;btn.textContent='Enviando…';
+  Sync.callAso('padrino_dato',{nombre:n,telefono:t,relacion:rel,consentimiento:true}).then(listo).catch(function(e){btn.disabled=false;btn.textContent='Pasar el dato';$('de').textContent=e.message==='ocupado'?'Hay muchos envíos ahora. Probá en un minuto.':'No se pudo enviar. Revisá la conexión y probá de nuevo.'})};
  $('cp').onclick=function(){var t=$('lk');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){toast('Enlace copiado')}).catch(function(){document.execCommand('copy');toast('Enlace copiado')})};
 }
 pintar();
